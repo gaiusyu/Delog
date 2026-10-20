@@ -33,17 +33,6 @@ This work uses the Loghub 1.0 and Loghub 2.0 datasets. We obtained consent from 
     *   [6.4. How to Reproduce these New Results](#64-how-to-reproduce-these-new-results)
 ---
 
-## Release Notes (October 2026)
-
-This version is the implementation used for the revised TSC manuscript. Compared with earlier versions of this repository:
-
-- **Lossless typed tokens.** Complex numeric tokens (e.g., `1.4.1`, `0.2477`) record the width of every digit run in their signature (e.g., `\d{1}\.\d{1}\.\d{1}`), and timestamp/IP-like tokens matched by the predefined patterns are normalized field by field: fixed-width fields are stored as is, and variable-width fields without leading zeros are zero-padded to a fixed width (`\c{W}`) and un-padded on restore. For each such stream, DeLog chooses delta/elastic or dictionary encoding by estimated encoded size. Earlier prebuilt binaries in this repository did not preserve these formats exactly.
-- **Delta-encoding heuristic.** The length-diversity check that disables delta encoding applies only to predefined numeric fields and inspects the first 100 values, as intended.
-- **Bounded memory.** At most `2 x threads` chunks are in flight, so peak memory depends on the number of threads and the chunk size rather than on the input size.
-- **Prebuilt binaries.** `Delog_compress` and `decompress` were rebuilt from this source (GCC 10.2.1, Debian 11, x86-64). All results in the revised paper were produced with these binaries, and every public dataset passes the SHA-256 round-trip check (Section 2.3).
-- **Reproducibility scripts.** `revision_experiments/` contains the scripts used for the main table, the chunk-size study, memory, and the decompression time breakdown. `Correlation_analysis/spearman_revision.py` recomputes the parser-accuracy correlations directly from the published table.
-
----
 
 ## 1. Artifact Overview
 
